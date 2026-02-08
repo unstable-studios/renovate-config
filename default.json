@@ -1,0 +1,32 @@
+{
+  "extends": ["config:recommended"],
+
+  "timezone": "America/Los_Angeles",
+  "schedule": ["before 7am on monday"],
+
+  "dependencyDashboard": true,
+  "dependencyDashboardTitle": "Renovate Dashboard",
+
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 2,
+
+  "labels": ["dependencies"],
+  "assigneesFromCodeOwners": true,
+
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "npm (patch/minor) — all together"
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "npm (major) — grouped"
+    },
+    {
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "groupName": "lockfile maintenance"
+    }
+  ]
+}

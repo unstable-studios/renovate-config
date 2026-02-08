@@ -1,0 +1,9 @@
+{
+  "packageRules": [
+    {
+      "matchDatasources": ["npm"],
+      "matchPackagePatterns": ["^@unstable-studios/"],
+      "registryUrls": ["https://npm.pkg.github.com"]
+    }
+  ]
+}

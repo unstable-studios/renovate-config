@@ -13,6 +13,8 @@
   "labels": ["dependencies"],
   "assigneesFromCodeOwners": true,
 
+  "rangeStrategy": "bump",
+
   "packageRules": [
     {
       "matchManagers": ["npm"],

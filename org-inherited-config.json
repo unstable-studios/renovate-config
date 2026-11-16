@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "schedule": ["before 7am on monday"],
 
-  "dependencyDashboard": true,
+  "dependencyDashboard": { "enabled": true },
 
   "prConcurrentLimit": 1,
   "prHourlyLimit": 1,

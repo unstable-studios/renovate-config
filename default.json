@@ -34,7 +34,7 @@
     },
     {
       "matchDatasources": ["npm"],
-      "matchPackageNames": ["/^@unstable-studios//"],
+      "matchPackageNames": ["@unstable-studios/*"],
       "registryUrls": ["https://npm.pkg.github.com"]
     }
   ]

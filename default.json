@@ -19,6 +19,15 @@
 
   "packageRules": [
     {
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "1 day"
+    },
+    {
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["@unstable-studios/*"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["patch", "minor"],
       "groupName": "npm (patch/minor) — all together"

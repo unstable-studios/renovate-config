@@ -17,27 +17,27 @@ reject one until it is a day old.
 
 ## Generated `infra/main.tf`
 
-Terraform updates are disabled for `infra/main.tf`. Repos such as atlas
-generate it from `infra/config.ts` (and CI regenerates it before
-`terraform init`), so a Renovate bump to the file is overwritten. Raise a
-provider floor in the generator, which for `@unstable-studios/terraform` is
-the package's own provider constants.
+The preset doesn't touch Terraform files. Repos such as atlas generate
+`infra/main.tf` from `infra/config.ts` (and CI regenerates it before
+`terraform init`), so a Renovate bump to the file is overwritten. Others keep a
+hand-written `infra/main.tf` that should keep getting provider updates, so a
+shared rule on that path would be wrong.
 
-The rule is a `packageRules` entry that matches the `terraform` manager and
-the file name (see Renovate's
-[`matchFileNames`](https://docs.renovatebot.com/configuration-options/#packagerulesmatchfilenames)),
-not `ignorePaths`: a preset's `ignorePaths` would be easy to confuse with the
-defaults `config:recommended` sets. A repo with a hand-written `infra/main.tf`
-re-enables it in its own `renovate.json`:
+A repo that generates the file disables the `terraform` manager for it in its
+own `renovate.json` (see Renovate's
+[`matchFileNames`](https://docs.renovatebot.com/configuration-options/#packagerulesmatchfilenames)):
 
 ```json
 {
   "packageRules": [
     {
       "matchManagers": ["terraform"],
-      "matchFileNames": ["**/infra/main.tf"],
-      "enabled": true
+      "matchFileNames": ["infra/main.tf"],
+      "enabled": false
     }
   ]
 }
 ```
+
+Provider floors for generated files live in the generator
+(`@unstable-studios/terraform` in echo-libs).

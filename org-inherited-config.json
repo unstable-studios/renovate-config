@@ -13,6 +13,11 @@
 
   "packageRules": [
     {
+      "matchManagers": ["terraform"],
+      "matchFileNames": ["**/infra/main.tf"],
+      "enabled": false
+    },
+    {
       "matchDatasources": ["npm"],
       "matchPackageNames": ["@unstable-studios/*"],
       "registryUrls": ["https://npm.pkg.github.com"]

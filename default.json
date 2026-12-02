@@ -19,6 +19,11 @@
 
   "packageRules": [
     {
+      "matchManagers": ["terraform"],
+      "matchFileNames": ["**/infra/main.tf"],
+      "enabled": false
+    },
+    {
       "matchDatasources": ["npm"],
       "minimumReleaseAge": "1 day"
     },

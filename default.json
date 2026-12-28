@@ -13,7 +13,6 @@
   "prHourlyLimit": 2,
 
   "labels": ["dependencies"],
-  "assigneesFromCodeOwners": true,
 
   "rangeStrategy": "bump",
 
